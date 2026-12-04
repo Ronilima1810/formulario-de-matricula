@@ -7,7 +7,7 @@ const phone=document.querySelector('.phone');
 const ic=(n,cls='')=>'<svg class="ico '+cls+'" aria-hidden="true"><use href="assets/native-icons.svg#'+n+'"></use></svg>';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c])); 
 const brl=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);
-const logo='<img class="union-logo" alt="UNION" src="assets/union_brand.png">';
+const logo='<img class="union-logo" alt="Lumus" src="../assets/lumus.png">';
 const statusNames={planejada:'Planejada',em_rota:'Em rota',pausada:'Pausada',finalizada:'Finalizada',entregue:'Entregue',pendente:'Pendente',nao_entregue:'Ocorrência'};
 const tone=(s)=>s==='finalizada'||s==='entregue'?'green':s==='em_rota'?'blue':s==='nao_entregue'?'danger':'yellow';
 const badge=(s)=>'<span class="n-badge '+tone(s)+'">'+esc(statusNames[s]||s)+'</span>';
@@ -58,9 +58,9 @@ function history(){const records=s.routes.filter(x=>x.status==='finalizada').fil
 '<button class="n-outline" data-act="history-more" style="width:100%">'+ic('down')+' Carregar corridas anteriores</button></div>';}
 function loginPage(){
  return '<div class="union-login-screen">'+
- '<div class="union-login-banner"><img src="assets/union-login-hero-exact.webp" alt="Logomarca UNION violeta e amarela com ondas luminosas" width="600" height="332"></div>'+
+ '<div class="union-login-banner"><img src="../assets/lumus.png" alt="Lumus Technology" width="600" height="332"></div>'+
  '<div class="union-login-body"><form id="login-form" class="union-login-card">'+
- '<h2>Bem-vindo(a) ao <span>Union</span></h2>'+
+ '<h2>Bem-vindo(a) à <span>Lumus</span></h2>'+
  '<p class="union-login-intro">Conecte-se à sua conta para continuar sua jornada.</p>'+
  '<label class="union-login-field"><span class="union-field-icon">✉</span><input id="login-email" type="email" autocomplete="off" placeholder="E-mail" aria-label="E-mail"></label>'+
  '<label class="union-login-field"><span class="union-field-icon">♙</span><input id="login-password" type="'+(s.showPw?'text':'password')+'" autocomplete="off" placeholder="Senha" aria-label="Senha"><button type="button" data-act="show-password" class="union-show-password" aria-label="'+(s.showPw?'Ocultar':'Mostrar')+' senha">'+(s.showPw?'◉':'◉̸')+'</button></label>'+
@@ -137,7 +137,7 @@ return '<div class="n-scroll">'+backTitle(labels[kind]||'Comprovante','NF-e '+x.
 '<div class="n-panel"><h3>'+esc(labels[kind])+'</h3><p>No Android, a câmera registra evidências com hora, GPS e a marca Union.</p>'+
 '<div style="border-radius:13px;overflow:hidden;margin:12px 0;background:#111a29;border:1px solid #48587a">'+
 '<div style="min-height:194px;background:linear-gradient(145deg,#253b50,#111b33);display:grid;place-items:center">'+ic(kind==='fachada'?'warehouse':kind==='canhoto'?'file':'alert')+'</div>'+
-'<div style="padding:10px;background:#0a1121"><img src="assets/union_brand.png" alt="Union" style="width:98px;height:27px;object-fit:contain"><div class="n-minor" style="margin-top:5px;color:#d9e0ff">NF-e '+esc(x.nfe)+' · Motorista Demonstrativo</div><div class="n-minor n-muted">'+esc(new Date().toLocaleString('pt-BR'))+' · GPS SIMULADO · Cidade Demo / SP</div></div></div>'+
+'<div style="padding:10px;background:#0a1121"><img src="../assets/lumus.png" alt="Lumus" style="width:98px;height:27px;object-fit:contain"><div class="n-minor" style="margin-top:5px;color:#d9e0ff">NF-e '+esc(x.nfe)+' · Motorista Demonstrativo</div><div class="n-minor n-muted">'+esc(new Date().toLocaleString('pt-BR'))+' · GPS SIMULADO · Cidade Demo / SP</div></div></div>'+
 btn('Simular captura de foto','photo-save','yellow','check')+'<p class="n-note" style="margin-top:9px">Imagem ilustrativa, sem câmera real nem localização do usuário.</p></div></div>';}
 function signature(){const x=activeStop();return '<div class="n-scroll">'+backTitle('Assinatura do recebedor','NF-e '+x.nfe)+
 '<div class="n-panel"><h3>Assinatura digital</h3><p>Assine com o mouse ou o dedo nesta área de demonstração.</p><canvas id="signature-canvas" width="326" height="198" style="width:100%;height:198px;background:#eaf0f5;border-radius:12px;touch-action:none"></canvas><div class="n-actions" style="margin-top:12px">'+btn('Limpar','signature-clear','outline','refresh')+btn('Salvar assinatura','signature-save','primary','check')+'</div></div></div>';}
@@ -146,7 +146,7 @@ const x=activeStop(),reasons=['Canhoto retido','Loja fechada','Endereço incorre
 return '<div class="n-scroll">'+backTitle('Registrar ocorrência','NF-e '+x.nfe)+
 '<div class="n-panel"><h3>Justificativa obrigatória</h3><div class="n-stack" style="margin:12px 0">'+reasons.map(r=>'<label class="n-row" style="font-size:12px"><input type="radio" class="n-radio" name="reason" value="'+esc(r)+'" '+(s.occurrenceReason===r?'checked':'')+'>'+esc(r)+'</label>').join('')+'</div>'+textarea('Detalhes adicionais (opcional)','occurrence-extra','Descreva o ocorrido...')+
 '<h3 style="margin:16px 0 10px">Fotografia obrigatória da ocorrência</h3><div class="n-note">Registro com marca Union, GPS e horário, simulados.</div>'+
-btn(s.occurrencePhoto?'Foto de demonstração ✓':'Simular foto da ocorrência','occurrence-photo','outline','scan')+(s.occurrencePhoto?'<div class="n-panel" style="margin-top:9px"><img src="assets/union_brand.png" alt="Union" style="width:92px;height:30px;object-fit:contain"><div class="n-minor">FOTO DA OCORRÊNCIA · ENTREGA</div><p class="n-note">'+esc(new Date().toLocaleString('pt-BR'))+' · GPS FICTÍCIO · NF-e '+esc(x.nfe)+'</p></div>':'')+
+btn(s.occurrencePhoto?'Foto de demonstração ✓':'Simular foto da ocorrência','occurrence-photo','outline','scan')+(s.occurrencePhoto?'<div class="n-panel" style="margin-top:9px"><img src="../assets/lumus.png" alt="Lumus" style="width:92px;height:30px;object-fit:contain"><div class="n-minor">FOTO DA OCORRÊNCIA · ENTREGA</div><p class="n-note">'+esc(new Date().toLocaleString('pt-BR'))+' · GPS FICTÍCIO · NF-e '+esc(x.nfe)+'</p></div>':'')+
 '<div style="height:10px"></div>'+btn('Salvar ocorrência','occurrence-save','yellow','check')+'</div></div>';}
 function address(){const x=activeStop();return '<div class="n-scroll">'+backTitle('Editar endereço de entrega','NF-e '+x.nfe)+
 '<div class="n-panel"><h3>Destinatário</h3><div class="n-stack" style="margin-top:12px">'+field('Endereço de entrega','delivery-address',esc(x.address),'text',x.address)+

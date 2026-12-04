@@ -6,9 +6,9 @@ import {resolve} from 'node:path';
 const base=resolve(process.cwd(),'portfolio-demos');
 const pages=[
  ['Ruby', 'ruby/index.html','system/app.js','system/styles.css'],
- ['Ruby original', 'ruby-original/index.html','ruby-original/mock-api.js','ruby-original/module-demo.html','ruby-original/module-demo.js','ruby-original/module-demo.css','ruby-original/assets/ruby-theme.css','ruby-original/assets/index-original-portal.js','ruby-original/assets/index-BhmzTfeJ.css','ruby-original/assets/ruby-responsive-100.css','ruby-original/assets/union.png'],
+ ['Ruby original', 'ruby-original/index.html','ruby-original/mock-api.js','ruby-original/module-demo.html','ruby-original/module-demo.js','ruby-original/module-demo.css','ruby-original/assets/ruby-theme.css','ruby-original/assets/index-original-portal.js','ruby-original/assets/index-BhmzTfeJ.css','ruby-original/assets/ruby-responsive-100.css','assets/lumus.png'],
  ['FleetOps Admin','fleet/index.html','fleet/fleet-original.js','fleet/fleet-original.css','fleet/native/ruby-theme.css','fleet/native/agregados.css','fleet/native/financeiro_admin.css','fleet/native/ruby_admin_standard.css','fleet/native/admin_legibilidade_0322.css','fleet/native/admin_dispatch_0321.css'],
- ['Android simulator','android/index.html','android/native-v3.js','android/native-v3.css','android/assets/native-icons.svg','android/assets/union_brand.png','android/assets/login_bg.mp4'],
+ ['Android simulator','android/index.html','android/native-v3.js','android/native-v3.css','android/assets/native-icons.svg','assets/lumus.png','android/assets/login_bg.mp4'],
  ['PDV Electron preview','pdv/index.html','pdv/app.js','pdv/styles.css'],
  ['Wave Control','ondas/index.html','ondas/app.js','ondas/styles.css']
 ];
@@ -44,8 +44,8 @@ for(const token of ['#060d1c','#0e1a33','#9d60ff','#ffd52a','#35e08a']){
   check(kotlinCss.includes(token),'Token Compose original: '+token);
 }
 check(kotlinPreview.includes('native-icons.svg'),'Ícones Android extraídos de TechIcons');
-check(kotlinPreview.includes('union_brand.png'),'Logo Union original na navegação e login');
-check(kotlinPreview.includes('union-login-card') && kotlinPreview.includes('union-login-hero-exact.webp') && !kotlinPreview.includes('<video'),'Login roxo UNION com logo estática original');
+check(kotlinPreview.includes('../assets/lumus.png'),'Logo Lumus na navegação e login');
+check(kotlinPreview.includes('union-login-card') && kotlinPreview.includes('../assets/lumus.png') && !kotlinPreview.includes('<video'),'Login com logo Lumus estática');
 
 check(catalog.includes("external:'./fleet/'"),'FleetOps na vitrine');
 const fleetHtml=readFileSync(resolve(base,'fleet/index.html'),'utf8');

@@ -78,3 +78,5 @@
 .union-login-card{background:linear-gradient(165deg,#23123e 0%,#150e31 40%,#0d0920 100%);border-color:#8750d5}
 .union-login-field{background:linear-gradient(105deg,#221b3b,#201934);border-color:#55466f}
 .union-enter{background:linear-gradient(105deg,#9152f5,#7837dd,#a44cf4);border-color:#d18eff;box-shadow:0 0 20px #9b41f5a0}
+
+.union-login-banner img{object-fit:contain!important;padding:12px;box-sizing:border-box;background:#fff}.union-logo{border-radius:5px}
