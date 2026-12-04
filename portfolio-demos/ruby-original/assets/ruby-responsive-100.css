@@ -205,3 +205,5 @@ html,body,#root {
 @media (max-width:900px) {
   .frame-page:has(> iframe.about-frame) { min-height:calc(100dvh - 66px); }
 }
+
+.rail-logo img,.boot-screen img{background:#fff;border-radius:4px;object-fit:contain}
