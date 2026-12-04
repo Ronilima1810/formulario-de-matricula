@@ -1,5 +1,5 @@
 'use strict';
-/* UNION AGREGADOS | Compose-sourced browser simulator.
+/* Luminos AGREGADOS | Compose-sourced browser simulator.
    Colors, shell, icon paths and screen text refer to real Kotlin sources.
    All app data, navigation, photos, GPS, signature and finance are strictly local mocks. */
 const root=document.getElementById('mobile-root');
@@ -70,7 +70,7 @@ function loginPage(){
  '<button type="button" data-go="register" class="union-register">Cadastrar</button>'+
  '</form>'+
  '<button type="button" class="union-update" data-act="updates">↻ &nbsp;Verificar atualização do aplicativo</button>'+
- '<div class="union-version">UNION · Versão 0.3.27 <span>· Preview demonstrativo</span></div>'+
+ '<div class="union-version">Luminos · Versão 0.3.27 <span>· Preview demonstrativo</span></div>'+
  '</div></div>';
 }
 function registerPage(){
@@ -84,7 +84,7 @@ function approvalPage(){return '<div class="n-scroll"><div class="n-panel" style
 function profile(){return '<div class="n-scroll"><div class="n-panel"><div class="n-row"><span class="n-circle">'+ic('user')+'</span><div class="n-grow"><h2 class="n-h1">Motorista Demonstrativo</h2><div class="n-sub">agregado@exemplo.invalid</div></div></div><div style="margin-top:12px">'+badge('entregue')+'</div><p>Cadastro: APROVADO</p><p>Conta integrada ao PWA. Os comprovantes e o GPS são utilizados durante as rotas.</p></div><div class="n-panel"><h3>Meu perfil</h3><div class="n-stack" style="margin-top:12px"><div class="n-row n-between"><span class="n-muted">Veículo</span><strong>Veículo Demo 2026</strong></div><div class="n-row n-between"><span class="n-muted">Placa</span><strong>DEMO123</strong></div><div class="n-row n-between"><span class="n-muted">Documento</span><strong>Somente exemplo</strong></div></div></div><div class="n-panel"><h3>Aplicativo</h3><p>Versão demonstrativa · código fictício</p>'+btn('Verificar atualização','updates','outline','refresh')+'</div>'+btn('Sair da conta','logout','outline','close')+'</div>';}
 function newRoute(){
 const manifestFields=s.manifests.map((x,i)=>'<div class="n-card"><div class="n-row n-between"><h4>Romaneio '+String(i+1).padStart(2,'0')+'</h4>'+(i>0?'<button class="n-icon-btn" data-remove-manifest="'+i+'">'+ic('close')+'</button>':'')+'</div>'+field('Nº do Romaneio','manifest-'+i,'Ex.: ROM-DEMO-742','text',x.number)+
-'<label class="n-field">Filial<select id="branch-'+i+'">'+['Ruby Rose SP','Union Medic / Glass','Midday Cosmic / Melu','A Gente Cosmetics','New Cosmic','Party Cosméticos'].map(v=>'<option '+(x.branch===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label></div>').join('');
+'<label class="n-field">Filial<select id="branch-'+i+'">'+['Ruby Rose SP','Luminos Medic / Glass','Midday Cosmic / Melu','A Gente Cosmetics','New Cosmic','Party Cosméticos'].map(v=>'<option '+(x.branch===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label></div>').join('');
 return '<div class="n-scroll"><div class="n-row" style="margin-bottom:14px">'+iconButton('arrowLeft','back')+'<div class="n-grow"><h2 class="n-h1">Nova Rota</h2><p class="n-sub">Adicione os romaneios para gerar a rota</p></div></div>'+
 '<div class="n-row n-between" style="margin-bottom:13px"><span class="n-badge">'+ic('file')+' 1 Romaneios</span><span class="n-badge">'+ic('check')+' 2 Revisão</span><span class="n-badge">'+ic('route')+' 3 Rota</span></div>'+
 '<div class="n-panel"><div class="n-row">'+ic('file')+'<div><h3>Romaneios da Rota</h3><p>Adicione os números e selecione a filial de cada entrega.</p></div></div></div>'+
@@ -119,7 +119,7 @@ btn((s.signatureSaved[x.id]?'Assinatura registrada ✓':'Capturar assinatura'),'
 btn('Registrar ocorrência','occurrence','outline','alert')+btn('Vídeo da entrega (simulado)','video-demo','outline','play')+
 (x.status==='entregue'?'<span class="n-badge green">Entrega confirmada</span>':btn('Confirmar entrega','confirm-stop','yellow','check'))+'</div></div></div>';}
 function routeMap(){
-const r=activeRoute(),stops=r.stops;return '<div class="n-scroll">'+backTitle(r.title,'Mapa de paradas · UNION')+
+const r=activeRoute(),stops=r.stops;return '<div class="n-scroll">'+backTitle(r.title,'Mapa de paradas · Luminos')+
 '<div class="n-stats" style="grid-template-columns:repeat(3,1fr)">'+[[''+stops.length,'Entregas','truck'],[r.km.toFixed(1)+' km','Percurso','route'],[''+stops.length,'Localizadas','pin']].map(x=>'<div class="n-stat">'+ic(x[2])+'<strong>'+x[0]+'</strong><small>'+x[1]+'</small></div>').join('')+'</div>'+
 '<div class="n-panel"><div class="n-row">'+ic('compass')+'<div><h3>Bússola indisponível</h3><p>Orientação depende dos sensores do celular.</p></div></div></div>'+
 '<div class="n-panel" style="padding:10px">'+mapVisual(stops)+'</div>'+
@@ -134,7 +134,7 @@ btn('Registrar despesa','expense-save','primary','receipt')+'</div></div>'+
 function photo(){
 const x=activeStop(),kind=s.selectedProof,labels={canhoto:'Canhoto / comprovante',fachada:'Foto da fachada',ocorrencia:'Foto da ocorrência'};
 return '<div class="n-scroll">'+backTitle(labels[kind]||'Comprovante','NF-e '+x.nfe+' · registro demonstrativo')+
-'<div class="n-panel"><h3>'+esc(labels[kind])+'</h3><p>No Android, a câmera registra evidências com hora, GPS e a marca Union.</p>'+
+'<div class="n-panel"><h3>'+esc(labels[kind])+'</h3><p>No Android, a câmera registra evidências com hora, GPS e a marca Luminos.</p>'+
 '<div style="border-radius:13px;overflow:hidden;margin:12px 0;background:#111a29;border:1px solid #48587a">'+
 '<div style="min-height:194px;background:linear-gradient(145deg,#253b50,#111b33);display:grid;place-items:center">'+ic(kind==='fachada'?'warehouse':kind==='canhoto'?'file':'alert')+'</div>'+
 '<div style="padding:10px;background:#0a1121"><img src="../assets/lumus.png" alt="Lumus" style="width:98px;height:27px;object-fit:contain"><div class="n-minor" style="margin-top:5px;color:#d9e0ff">NF-e '+esc(x.nfe)+' · Motorista Demonstrativo</div><div class="n-minor n-muted">'+esc(new Date().toLocaleString('pt-BR'))+' · GPS SIMULADO · Cidade Demo / SP</div></div></div>'+
@@ -145,14 +145,14 @@ function occurrence(){
 const x=activeStop(),reasons=['Canhoto retido','Loja fechada','Endereço incorreto','Recusa de recebimento'];
 return '<div class="n-scroll">'+backTitle('Registrar ocorrência','NF-e '+x.nfe)+
 '<div class="n-panel"><h3>Justificativa obrigatória</h3><div class="n-stack" style="margin:12px 0">'+reasons.map(r=>'<label class="n-row" style="font-size:12px"><input type="radio" class="n-radio" name="reason" value="'+esc(r)+'" '+(s.occurrenceReason===r?'checked':'')+'>'+esc(r)+'</label>').join('')+'</div>'+textarea('Detalhes adicionais (opcional)','occurrence-extra','Descreva o ocorrido...')+
-'<h3 style="margin:16px 0 10px">Fotografia obrigatória da ocorrência</h3><div class="n-note">Registro com marca Union, GPS e horário, simulados.</div>'+
+'<h3 style="margin:16px 0 10px">Fotografia obrigatória da ocorrência</h3><div class="n-note">Registro com marca Luminos, GPS e horário, simulados.</div>'+
 btn(s.occurrencePhoto?'Foto de demonstração ✓':'Simular foto da ocorrência','occurrence-photo','outline','scan')+(s.occurrencePhoto?'<div class="n-panel" style="margin-top:9px"><img src="../assets/lumus.png" alt="Lumus" style="width:92px;height:30px;object-fit:contain"><div class="n-minor">FOTO DA OCORRÊNCIA · ENTREGA</div><p class="n-note">'+esc(new Date().toLocaleString('pt-BR'))+' · GPS FICTÍCIO · NF-e '+esc(x.nfe)+'</p></div>':'')+
 '<div style="height:10px"></div>'+btn('Salvar ocorrência','occurrence-save','yellow','check')+'</div></div>';}
 function address(){const x=activeStop();return '<div class="n-scroll">'+backTitle('Editar endereço de entrega','NF-e '+x.nfe)+
 '<div class="n-panel"><h3>Destinatário</h3><div class="n-stack" style="margin-top:12px">'+field('Endereço de entrega','delivery-address',esc(x.address),'text',x.address)+
 textarea('Observação de entrega','delivery-note','Referência do endereço...')+
 btn('Salvar endereço fictício','address-save','primary','check')+'</div></div></div>';}
-function updates(){return '<div class="n-scroll">'+backTitle('Atualização do aplicativo','UNION Agregados · Versão demonstrativa')+
+function updates(){return '<div class="n-scroll">'+backTitle('Atualização do aplicativo','Luminos Agregados · Versão demonstrativa')+
 '<div class="n-panel"><div class="n-row">'+ic('refresh')+'<div class="n-grow"><h3>Você está na versão demonstrativa</h3><p>Uma nova versão é disponibilizada pelo administrador no aplicativo real.</p></div></div><p>Aqui nenhuma versão é instalada, pois este é um navegador e não o Android Package Manager.</p>'+btn('Verificar atualização','update-check','outline','refresh')+'</div></div>';}
 function screenBody(){
  if(s.page==='login')return loginPage();
@@ -178,7 +178,7 @@ function screenBody(){
 }
 function drawer(){return '<div class="n-drawer-bg" id="drawer-backdrop"><aside class="n-drawer">'+logo+'<p>TOWER CONTROL • AGREGADOS</p><div class="n-divider"></div><strong>Olá, Motorista</strong>'+
 [['home','home','Início'],['routes','route','Minhas rotas'],['history','clock','Histórico de corridas'],['new','plus','Nova rota'],['expenses','receipt','Despesas'],['profile','user','Perfil'],['updates','refresh','Verificar atualização'],['logout','close','Sair da conta']].map(x=>'<button class="n-drawer-action" data-go="'+x[0]+'">'+ic(x[1])+x[2]+'</button>').join('')+
-'<div class="n-note" style="margin-top:auto">UNION Agregados · Versão demo</div></aside></div>';}
+'<div class="n-note" style="margin-top:auto">Luminos Agregados · Versão demo</div></aside></div>';}
 function modal(){
 const name=s.modal;
 const messages={notifications:['Notificações','As notificações de novas entregas aparecerão aqui em uma atualização futura.'],expenseNotice:['Despesas da rota','Para lançar pedágio, estacionamento ou outras despesas, abra uma rota ativa em Minhas rotas.'],externalMap:['Navegação externa · Demo','Google Maps e Waze só são abertos no aplicativo real. Este preview não envia localizações para serviços externos.'],updateCheck:['Verificar atualização','Seu aplicativo demonstrativo já está na versão mais recente.'],confirm:['Confirmar entrega','Para confirmar uma entrega no APK, registre as evidências da NF-e. Aqui a confirmação é simulada.'],finish:['Finalizar rota','Finalizar uma saída após conferir todos os volumes e comprovantes vinculados à rota.']};

@@ -1,4 +1,4 @@
-# UNION Agregados · Preview do Android Kotlin (versão 3)
+# Luminos Agregados · Preview do Android Kotlin (versão 3)
 
 **[ABRIR O APP EM UM CELULAR VIRTUAL INTERATIVO](https://ronilima1810.github.io/formulario-de-matricula/portfolio-demos/android/)**
 
@@ -31,7 +31,7 @@ O mesmo simulador aceita o parâmetro `?screen=` para abrir qualquer módulo. N�
 
 | Login | Início | Detalhes da rota |
 |:---:|:---:|:---:|
-| ![Login branco com logo UNION e vídeo em 16:9](./screenshots/login.png) | ![Home com tema TechDesign, KPIs, mapa e barras de navegação](./screenshots/home.png) | ![Rota ativa, mapa ilustrativo e entrega](./screenshots/detail.png) |
+| ![Login branco com logo Luminos e vídeo em 16:9](./screenshots/login.png) | ![Home com tema TechDesign, KPIs, mapa e barras de navegação](./screenshots/home.png) | ![Rota ativa, mapa ilustrativo e entrega](./screenshots/detail.png) |
 
 | Mapa | Ocorrência | Cadastro |
 |:---:|:---:|:---:|
@@ -41,7 +41,7 @@ O mesmo simulador aceita o parâmetro `?screen=` para abrir qualquer módulo. N�
 
 | Kotlin original | Preview do navegador | Status |
 |---|---|---|
-| `ModernLogin.kt` | Login branco, logo UNION, vídeo MP4 original 16:9, e-mail/senha, recuperação, cadastro | Visual replicado, login fictício |
+| `ModernLogin.kt` | Login branco, logo Luminos, vídeo MP4 original 16:9, e-mail/senha, recuperação, cadastro | Visual replicado, login fictício |
 | `TechDesign.kt` e `Theme.kt` | Paleta TechBg `#060D1C`, TechCardBg `#0E1A33`, TechPurple `#9D60FF`, TechYellow `#FFD52A`, tipografia, cards/raios | Reproduzido em CSS |
 | `TechIcons.kt` + `res/drawable` | 47 símbolos vetoriais extraídos dos desenhos de ícones Android | Mesmos vetores |
 | `ModernShell.kt` | Logo centralizada, botão menu, gaveta lateral, notificações, navegação inferior 65dp, botão `+` de 54dp | Layout e ações demonstrativas |
@@ -52,7 +52,7 @@ O mesmo simulador aceita o parâmetro `?screen=` para abrir qualquer módulo. N�
 | `RouteHistoryScreen.kt` | Pesquisa e histórico de saídas concluídas | Fictício |
 | `Screens.kt` | Cadastro com RG, CPF, CNPJ, dados bancários, veículo, CNH e selfie simuladas; recuperar senha; aprovação | Formulários demonstrativos |
 | `SignatureCapture.kt` | Assinatura com toque ou mouse em Canvas | Apenas memória da página |
-| `FacadePhotoStamp.kt` | Marca UNION com horário local, NF-e e GPS explicitamente fictício | Carimbo ilustrativo, não é arquivo de câmera |
+| `FacadePhotoStamp.kt` | Marca Luminos com horário local, NF-e e GPS explicitamente fictício | Carimbo ilustrativo, não é arquivo de câmera |
 | `AppUpdater.kt` | Tela de atualização com aviso de versão | APK real não é instalado por navegador |
 
 ## Testes executados

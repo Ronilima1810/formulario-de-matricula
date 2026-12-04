@@ -17,7 +17,7 @@ O `fleet-original.css` somente implementa elementos ilustrativos que não podem 
 
 ## Interface corrigida
 
-![Visual claro da administração UNION, usando a estrutura e o CSS originais](./screenshots/fleet-original-light.png)
+![Visual claro da administração Luminos, usando a estrutura e o CSS originais](./screenshots/fleet-original-light.png)
 
 ![Visual escuro, usando os mesmos tokens do Ruby Tower Control](./screenshots/fleet-original-dark.png)
 

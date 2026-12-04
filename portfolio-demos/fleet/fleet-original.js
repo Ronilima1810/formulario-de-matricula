@@ -1,6 +1,6 @@
 'use strict';
 /**
- * FleetOps / UNION Aggregados — demonstrativo do frontend PHP hospedado.
+ * FleetOps / Luminos Aggregados — demonstrativo do frontend PHP hospedado.
  * Preserva as classes, painéis e CSS da página /ruby/agregados/index.php.
  * Dados artificiais; nenhuma comunicação de rede, PHP, GPS ou banco.
  */
@@ -21,7 +21,7 @@ const routesInit=[
  {id:'ROTA-DEMO-1003',driver:'AG-DEMO-002',manifest:'ROM-DEMO-1003',date:'20/10/2026',status:'finalizada',plannedKm:77,actualKm:79,stops:7,done:7,started:'07:50',gps:'encerrada',base:185,pedagio:14,parking:0,helper:0,approved:true,paid:false},
  {id:'ROTA-DEMO-1004',driver:'AG-DEMO-003',manifest:'ROM-DEMO-1004',date:'19/10/2026',status:'finalizada',plannedKm:155,actualKm:163,stops:16,done:16,started:'06:40',gps:'encerrada',base:185,pedagio:32,parking:10,helper:65,approved:true,paid:true}
 ];
-const branches=['Ruby Rose · SP','Union · SP','Midiway · SP','A Gente · SP','Ruby Rose · MG','Ruby Rose · PR','Ruby Rose · PE'];
+const branches=['Ruby Rose · SP','Luminos · SP','Midiway · SP','A Gente · SP','Ruby Rose · MG','Ruby Rose · PR','Ruby Rose · PE'];
 const state={
  drivers:driversInit.map(x=>({...x})),routes:routesInit.map(x=>({...x})),filter:'pendente',financeFilter:'todas',
  manifests:[{number:'',branch:''}],dispatchDriver:'',dispatchTitle:'',selected:'',theme:'light',mapStyle:'light',
@@ -112,7 +112,7 @@ function tariffs(){return '<section class="ag-panel" id="tarifas">'+head('VALORE
 tariffFields('individual',state.indiv)+'<label><small>Início vigência</small><input type="date" value="'+today+'"></label>'+
 '<label class="ag-toggle"><input type="checkbox" checked><span>Reembolso pedágio</span></label><label class="ag-toggle"><input type="checkbox" checked><span>Reembolso estacionamento</span></label>'+
 '<div class="ag-rule-preview" id="agRulePreview">Exemplo fictício: saída '+money(state.indiv.base)+' + '+Math.max(0,135-state.indiv.kmIncluded)+' km excedentes × '+money(state.indiv.extra)+' = <strong>'+money(state.indiv.base+Math.max(0,135-state.indiv.kmIncluded)*state.indiv.extra)+'</strong> (sem custos adicionais).</div><button type="submit">Salvar tarifa individual</button></form></section>';}
-function banner(){return '<div class="fleet-topline"><div><strong>UNION · TOWER CONTROL</strong><span>Espelho visual do módulo Agregados — HTML/CSS originais, dados fictícios</span></div><div class="fleet-top-actions"><span class="fleet-demo-badge">AMBIENTE DEMO · SEM API</span><button type="button" data-action="theme">☾ Alternar tema</button><a href="../">← Portfólio</a></div></div>';}
+function banner(){return '<div class="fleet-topline"><div><strong>Luminos · TOWER CONTROL</strong><span>Espelho visual do módulo Agregados — HTML/CSS originais, dados fictícios</span></div><div class="fleet-top-actions"><span class="fleet-demo-badge">AMBIENTE DEMO · SEM API</span><button type="button" data-action="theme">☾ Alternar tema</button><a href="../">← Portfólio</a></div></div>';}
 function modal(){if(!state.expenseModal)return '';const name=state.expenseModal;const contents={
  tv:['Modo TV · Operação ao vivo','A visão de TV está representada pela própria seção Rastreamento do preview.'],
  proof:['Comprovante demonstrativo','Nenhum arquivo real de canhoto, CNH ou foto é disponibilizado. A ação é ilustrativa.'],
@@ -124,7 +124,7 @@ function render(){
  app.innerHTML=banner()+'<main class="ag-page"><header class="ag-head"><div><span>RUBY TOWER CONTROL · OPERAÇÃO DE ÚLTIMA MILHA</span><h1>Gestão de agregados</h1><p>Cadastros, rastreamento em tempo real, comprovantes por NF-e e financeiro por saída.</p></div><div class="ag-live-pill"><i></i><span id="liveCounter">'+activeCount()+' em rota</span></div></header>'+
  '<nav class="ag-quick-nav" aria-label="Navegação interna de Agregados">'+nav.map(([id,label,svg])=>'<a href="#'+id+'">'+icon(svg)+label+'</a>').join('')+'</nav>'+
  KPIs()+alerts()+tracking()+dispatch()+canhotos()+finance()+cadastros()+tariffs()+
- '<div class="fleet-footer">UNION · TOWER CONTROL — Simulação offline. Todos os registros são fictícios. Nenhum envio à VPS ou ao GitHub.</div></main>'+modal()+
+ '<div class="fleet-footer">Luminos · TOWER CONTROL — Simulação offline. Todos os registros são fictícios. Nenhum envio à VPS ou ao GitHub.</div></main>'+modal()+
  (state.notice?'<div class="fleet-toast" role="status">'+esc(state.notice)+'</div>':'');
  initFleetMap();
 }
